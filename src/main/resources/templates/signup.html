@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>회원가입</title>
+    <style>
+        body { font-family: sans-serif; max-width: 420px; margin: 60px auto; }
+        input { width: 100%; padding: 8px; margin: 6px 0; box-sizing: border-box; }
+        button { padding: 8px 16px; cursor: pointer; }
+        .error { color: red; }
+    </style>
+</head>
+<body>
+    <h1>회원가입</h1>
+
+    <p class="error" th:if="${error}" th:text="${error}"></p>
+
+    <form action="/signup" method="post">
+        <input type="text" name="loginId" placeholder="아이디" required>
+        <input type="password" name="password" placeholder="비밀번호" required>
+        <input type="text" name="nickname" placeholder="닉네임" required>
+        <button type="submit">가입하기</button>
+    </form>
+
+    <p>이미 계정이 있나요? <a href="/login">로그인</a></p>
+</body>
+</html>

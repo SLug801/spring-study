@@ -1,0 +1,8 @@
+target/
+.idea/
+*.iml
+.vscode/
+.DS_Store
+
+# 비밀번호가 들어있는 실제 설정 파일은 올리지 않음 (대신 application.properties.example 참고)
+src/main/resources/application.properties

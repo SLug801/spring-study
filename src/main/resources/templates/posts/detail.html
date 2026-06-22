@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${post.title}">제목</title>
+    <style>
+        body { font-family: sans-serif; max-width: 600px; margin: 40px auto; }
+        .meta { color: #888; font-size: 14px; }
+        .content { white-space: pre-wrap; border: 1px solid #eee; padding: 16px; margin: 16px 0; min-height: 120px; }
+        button { padding: 6px 12px; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <h1 th:text="${post.title}">제목</h1>
+    <p class="meta">
+        작성자 <span th:text="${post.writer}">작성자</span>
+        · <span th:text="${#temporals.format(post.createdAt, 'yyyy-MM-dd HH:mm')}">날짜</span>
+    </p>
+
+    <!-- pre-wrap 덕분에 줄바꿈이 그대로 보입니다 -->
+    <div class="content" th:text="${post.content}">내용</div>
+
+    <!-- 작성자 본인일 때만 수정/삭제 버튼 노출 -->
+    <div th:if="${loginMember != null and loginMember.id == post.writerId}">
+        <a th:href="@{/posts/{id}/edit(id=${post.id})}">수정</a>
+
+        <!-- 삭제는 POST로 보내야 안전합니다 (링크 클릭만으로 삭제되면 위험) -->
+        <form th:action="@{/posts/{id}/delete(id=${post.id})}" method="post"
+              style="display:inline;" onsubmit="return confirm('정말 삭제할까요?');">
+            <button type="submit">삭제</button>
+        </form>
+    </div>
+
+    <p><a href="/posts">← 목록으로</a></p>
+</body>
+</html>

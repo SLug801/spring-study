@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<!-- xmlns:th 를 선언하면 th:* 같은 Thymeleaf 문법을 쓸 수 있습니다 -->
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>로그인</title>
+    <style>
+        body { font-family: sans-serif; max-width: 420px; margin: 60px auto; }
+        input { width: 100%; padding: 8px; margin: 6px 0; box-sizing: border-box; }
+        button { padding: 8px 16px; cursor: pointer; }
+        .error { color: red; }
+    </style>
+</head>
+<body>
+    <h1>로그인</h1>
+
+    <!-- 서버에서 error 값을 보냈을 때만(th:if) 보여줌 -->
+    <p class="error" th:if="${error}" th:text="${error}"></p>
+
+    <!-- 제출하면 POST /login 으로 전송됨 -->
+    <form action="/login" method="post">
+        <input type="text" name="loginId" placeholder="아이디" required>
+        <input type="password" name="password" placeholder="비밀번호" required>
+        <button type="submit">로그인</button>
+    </form>
+
+    <p>계정이 없나요? <a href="/signup">회원가입</a></p>
+    <p><a href="/posts">← 게시판으로</a></p>
+</body>
+</html>

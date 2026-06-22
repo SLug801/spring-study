@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>게시판</title>
+    <style>
+        body { font-family: sans-serif; max-width: 720px; margin: 40px auto; }
+        table { width: 100%; border-collapse: collapse; }
+        th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+        th { background: #f5f5f5; }
+        .top { display: flex; justify-content: space-between; align-items: center; }
+        a.btn { padding: 6px 12px; background: #1976d2; color: #fff; text-decoration: none; border-radius: 4px; }
+    </style>
+</head>
+<body>
+    <div class="top">
+        <h1>게시판</h1>
+        <div>
+            <!-- 로그인 상태에 따라 다른 메뉴를 보여줌 -->
+            <span th:if="${loginMember}">
+                <b th:text="${loginMember.nickname}">닉네임</b>님
+                <a href="/logout">로그아웃</a>
+            </span>
+            <span th:unless="${loginMember}">
+                <a href="/login">로그인</a>
+                <a href="/signup">회원가입</a>
+            </span>
+        </div>
+    </div>
+
+    <p th:if="${loginMember}"><a class="btn" href="/posts/new">글쓰기</a></p>
+
+    <table>
+        <thead>
+            <tr>
+                <th style="width:60px;">번호</th>
+                <th>제목</th>
+                <th style="width:120px;">작성자</th>
+            </tr>
+        </thead>
+        <tbody>
+            <!-- posts 목록을 한 줄씩 반복 출력 -->
+            <tr th:each="post : ${posts}">
+                <td th:text="${post.id}">1</td>
+                <td>
+                    <!-- 제목을 클릭하면 상세 보기로 이동 (/posts/{id}) -->
+                    <a th:href="@{/posts/{id}(id=${post.id})}" th:text="${post.title}">제목</a>
+                </td>
+                <td th:text="${post.writer}">작성자</td>
+            </tr>
+            <!-- 글이 하나도 없을 때 -->
+            <tr th:if="${posts.isEmpty()}">
+                <td colspan="3" style="text-align:center;">아직 글이 없습니다.</td>
+            </tr>
+        </tbody>
+    </table>
+</body>
+</html>
